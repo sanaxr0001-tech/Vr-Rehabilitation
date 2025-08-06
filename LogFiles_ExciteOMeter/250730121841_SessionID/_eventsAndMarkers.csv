@@ -1,0 +1,7 @@
+datetime,sessionTime,type,message,details
+250730121841.140,0.000,ManualMarkers,ExperimentStarted,CUSTOM_MARKER
+250730121841.179,0.000,Screenshots,screen_1920x1080_0.jpg,NONE
+250730121848.948,7.820,ManualMarkers,QUICK SCREENSHOT,CUSTOM_MARKER
+250730121848.983,7.820,Screenshots,screen_1920x1080_1.jpg,NONE
+250730121851.182,10.040,ManualMarkers,ExperimentalStageStarted:0,CUSTOM_MARKER
+250730121851.305,10.040,Screenshots,screen_1920x1080_2.jpg,NONE
