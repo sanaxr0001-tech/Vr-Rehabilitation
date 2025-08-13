@@ -44,6 +44,6 @@
     },
     "offlineAnalysisSettings": {
         "isInOfflineMode": true,
-        "callerSceneName": "Example_withURP_NewInputSystemOpenXR"
+        "callerSceneName": "Example_withURP_NewInputSystem"
     }
 }
