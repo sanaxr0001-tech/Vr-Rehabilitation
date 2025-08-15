@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Anchor
   - Sphere
+  - Pedal
   layers:
   - Default
   - TransparentFX
