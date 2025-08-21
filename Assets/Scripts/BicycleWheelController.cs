@@ -31,6 +31,8 @@ public class BicycleWheelController : MonoBehaviour
     private enum WheelState { Accelerating, Coasting, Stopped }
     private WheelState currentState = WheelState.Stopped;
 
+    public LevelManager levelManager;
+
     void Start()
     {
         if (driverObject != null)
@@ -121,6 +123,11 @@ public class BicycleWheelController : MonoBehaviour
         // Apply rotation to driven object
         drivenRotationX += degreesPerSecond * Time.deltaTime;
         drivenObject.rotation = Quaternion.Euler(-drivenRotationX, 0, 0);
+
+        //Debug.Log(degreesPerSecond);
+
+        levelManager.distanceTravelled += degreesPerSecond / 5000f;
+
     }
 
     void DebugInfo()
