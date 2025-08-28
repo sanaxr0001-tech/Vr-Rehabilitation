@@ -133,10 +133,10 @@ public class BicycleWheelController : MonoBehaviour
     void DebugInfo()
     {
         // Optional debug output (remove in production)
-        if (Input.GetKey(KeyCode.Space))
-        {
-            Debug.Log($"State: {currentState} | Driver RPM: {smoothedDriverRPM:F1} | Wheel Speed: {currentWheelSpeed:F1}");
-        }
+        //if (Input.GetKey(KeyCode.Space))
+        //{
+           // Debug.Log($"State: {currentState} | Driver RPM: {smoothedDriverRPM:F1} | Wheel Speed: {currentWheelSpeed:F1}");
+       // }
     }
 
     // Public methods for external access

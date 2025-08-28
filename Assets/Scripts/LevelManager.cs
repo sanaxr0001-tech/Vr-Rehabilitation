@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class LevelManager : MonoBehaviour
 {
@@ -25,13 +26,24 @@ public class LevelManager : MonoBehaviour
 
     private bool levelActive;
 
+    public TextMeshProUGUI timeRemainingUI;
+    public TextMeshProUGUI distanceRemainingUI;
+
+    public TextMeshProUGUI outcomeUI;
+
+
     private void Start()
     {
-        StartLevel(0);
+        //StartLevel(0);
     }
 
     public void StartLevel(int levelIndex)
     {
+        timeRemainingUI.enabled = true;
+        distanceRemainingUI.enabled = true;
+
+        outcomeUI.text = "";       
+
         currentTargetDistance = levels[levelIndex].timeLimit;
         currentTimeLimit = levels[levelIndex].timeLimit;
         currentTimeElapsed = 0f;
@@ -54,11 +66,27 @@ public class LevelManager : MonoBehaviour
             {
                 EndLevel(false);
             }
+
+            float timeRounded = currentTimeLimit - currentTimeElapsed;
+            timeRounded = Mathf.Round(timeRounded * 10) /10f;
+
+            timeRemainingUI.text = timeRounded.ToString();
+            distanceRemainingUI.text = (currentTargetDistance - distanceTravelled).ToString();
         }
     }
 
     public void EndLevel(bool passedLevel)
     {
+        timeRemainingUI.enabled = false;
+        distanceRemainingUI.enabled = false;
+
+        if (passedLevel)
+        {
+            outcomeUI.text = "Level Complete";
+        }
+        else
+            outcomeUI.text = "Level Failed";
+
         levelActive = false;
         Debug.Log("Level finished. Level passed " +  passedLevel);
 
