@@ -399,13 +399,13 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3249542608198324227}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.314}
+  m_LocalPosition: {x: 0, y: 0, z: -0.31399995}
   m_LocalScale: {x: 0.0019999999, y: 0.0019999999, z: 0.0019999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1898508314047016742}
   - {fileID: 3074860157795662355}
-  m_Father: {fileID: 5473339478371837218}
+  m_Father: {fileID: 2780589328817724727}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -619,7 +619,6 @@ Transform:
   m_Children:
   - {fileID: 1615465964339983753}
   - {fileID: 2780589328817724727}
-  - {fileID: 3747606671406241398}
   m_Father: {fileID: 1386062420340081020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4393006042133816464
@@ -635,7 +634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5838e892-31a4-4f65-a415-dc108aefa14c
-  instanceId: 91630a99-88d0-4ff4-b151-925f382482a7
+  instanceId: 7d47195a-055e-4b37-a37a-2e8db9c83f3e
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: c88fc9f2-e9d1-41ea-b937-cdaf92a806d0
@@ -878,6 +877,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2431298870441050581}
+  - {fileID: 3747606671406241398}
   m_Father: {fileID: 5473339478371837218}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7638901635629086466

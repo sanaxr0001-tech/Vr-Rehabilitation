@@ -31,10 +31,17 @@ public class LevelManager : MonoBehaviour
 
     public TextMeshProUGUI outcomeUI;
 
+    private List<GameObject> levelButtons = new List<GameObject>();
+
 
     private void Start()
     {
         //StartLevel(0);
+    }
+
+    public void AddLevelButton(GameObject button)
+    {
+        levelButtons.Add(button);
     }
 
     public void StartLevel(int levelIndex)
@@ -44,10 +51,16 @@ public class LevelManager : MonoBehaviour
 
         outcomeUI.text = "";       
 
-        currentTargetDistance = levels[levelIndex].timeLimit;
+        currentTargetDistance = levels[levelIndex].targetDistance;
         currentTimeLimit = levels[levelIndex].timeLimit;
         currentTimeElapsed = 0f;
         levelActive = true;
+
+        foreach (GameObject button in levelButtons)
+        {
+            button.SetActive(false);
+        }
+
         Debug.Log("Level Started");
     }
 
@@ -88,6 +101,12 @@ public class LevelManager : MonoBehaviour
             outcomeUI.text = "Level Failed";
 
         levelActive = false;
+
+        foreach (GameObject button in levelButtons)
+        {
+            button.SetActive(true);
+        }
+
         Debug.Log("Level finished. Level passed " +  passedLevel);
 
     }

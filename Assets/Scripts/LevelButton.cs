@@ -10,6 +10,8 @@ public class LevelButton : MonoBehaviour
     private void Awake()
     {
         levelManager = FindAnyObjectByType<LevelManager>();
+        levelManager.AddLevelButton(gameObject.transform.GetChild(1).gameObject);
+
     }
     public void OnPokeRemoved()
     {

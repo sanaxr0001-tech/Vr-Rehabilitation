@@ -827,14 +827,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 350716115}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.017, y: 1, z: 0.432}
+  m_LocalRotation: {x: 0.18202646, y: -0, z: -0, w: 0.98329365}
+  m_LocalPosition: {x: 0.015, y: 0.83, z: 0.257}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6958832398124078800}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 20.976, y: 0, z: 0}
 --- !u!114 &376143900 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1999586636791462632, guid: 910ac157030bfbc46b03056cc501b342, type: 3}
@@ -4635,13 +4635,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levels:
   - name: Easy
-    targetDistance: 50
+    targetDistance: 1000
     timeLimit: 10
   - name: Medium
-    targetDistance: 100
-    timeLimit: 15
+    targetDistance: 15000
+    timeLimit: 20
   - name: Hard
-    targetDistance: 300
+    targetDistance: 30000
     timeLimit: 30
   currentTargetDistance: 0
   currentTimeLimit: 0
@@ -10171,13 +10171,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2545215820474009920}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.37559742, y: 0, z: -0, w: 0.92678297}
-  m_LocalPosition: {x: -0, y: 0.4019413, z: 0.15101749}
+  m_LocalRotation: {x: -0.0012108728, y: -0.9821701, z: -0.18799055, w: 0.0002317969}
+  m_LocalPosition: {x: -0.291, y: 0.443, z: -0.096}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 543450652247307151}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -158.329, y: 0, z: -179.859}
 --- !u!1 &1747252010724401420
 GameObject:
   m_ObjectHideFlags: 0
@@ -10883,6 +10883,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5817682595593583579, guid: 574d059bd012d484c8ca37a8aaef2157, type: 3}
       propertyPath: level
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817013705356098378, guid: 574d059bd012d484c8ca37a8aaef2157, type: 3}
+      propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
