@@ -140,7 +140,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 0.1
+  bundleVersion: 2.0
   preloadedAssets:
   - {fileID: 11400000, guid: 7ccde6553bebb8343ad848b1d5c7fe0b, type: 2}
   metroInputSource: 0
@@ -163,7 +163,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.unity.template.vr
+    Android: com.PrasannaKumar.VrRehabilitation
     Standalone: com.Prasanna-Kumar.Vr-Rehabilitation
   buildNumber:
     Standalone: 0
