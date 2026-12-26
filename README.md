@@ -1,185 +1,56 @@
-# Vr Rehabilitation
-Immersive VR for Hand-Arm Cycling Rehab (Unity/Quest 3 + Polar H10)
+# VR Rehabilitation for Meta Quest 3
 
-Adaptive, low-cost VR hand-arm cycling with real-time heart-rate/HRV feedback, built in Unity for Meta Quest 3. Pilot results show excellent usability, minimal cybersickness, strong engagement, and a near-perfect HR↔RPM relationship. 
+A standalone VR hand-cycling app for upper-limb rehabilitation. The user turns a virtual crank with tracked hands, and a small planet rotates beneath them. Live heart rate from a Polar H10 chest strap is streamed into Unity and logged with each session.
 
-# Table of contents
+Built as my MSc Virtual Reality thesis at Swansea University, 2025.
 
-Overview
-Key features
-System architecture
-Requirements
-Quick start
-Build & deploy (Quest 3)
-How it works in VR
-Physiology & data logging
-Research mode (surveys & protocol)
-Pilot results (summary)
-Safety, ethics & data handling
-Troubleshooting
-Roadmap
-Citing this work
-Acknowledgements
-License
+[![Watch the demo](https://img.youtube.com/vi/eJAEpVgEkcM/maxresdefault.jpg)](https://www.youtube.com/watch?v=eJAEpVgEkcM)
 
+**[Watch the demo](https://www.youtube.com/watch?v=eJAEpVgEkcM)** · **[Read the thesis](thesis.pdf)** · **[Download the build](https://github.com/sanaxr0001-tech/Vr-Rehabilitation/releases)**
 
-# Overview
+## Features
 
-This repository contains a Unity-based, physiology-aware VR prototype for hand-arm cycling rehabilitation. Users “pedal” a virtual hand-crank to rotate a stylized planet underfoot (so the world moves, not the player), which stabilizes visuals and helps keep cybersickness low. A minimalist HUD shows RPM, a countdown timer, and level status (Start / Success / Fail). Three timed levels—Easy, Medium, Hard—are available. 
+- **Hand tracking only.** No controllers are needed to turn the crank.
+- **Comfort by design.** The world rotates and the camera stays still, which helps to limit motion sickness.
+- **Three timed levels.** Easy, Medium and Hard use the same distance with less time.
+- **Live physiology.** Heart rate and R-R intervals arrive through the Excite-O-Meter plugin and are saved as CSV.
+- **Simple display.** Time and distance remaining, and the level result.
 
-Real-time heart rate (HR) and R–R interval (RR) from a Polar H10 chest strap are streamed into Unity via the Excite-O-Meter plugin. The app can dynamically adjust difficulty to keep effort within 50–70% heart-rate reserve (HRR) during exercise. 
+## Study results
 
+A pilot study with 15 participants, reported in the [thesis](thesis.pdf):
 
-# Key features
+| Measure | Result |
+| --- | --- |
+| System Usability Scale | 83.3 / 100 |
+| Completion, Easy and Medium | 100% |
+| Completion, Hard | 46.7% |
+| Simulator sickness (SSQ) change | +4.6 |
 
-Quest 3 standalone app (no tethered PC); hand-tracking for the virtual crank mechanic. 
+This is a small pilot of a research prototype. It is not a medical device.
 
-Adaptive training: HR/HRV-informed Dynamic Difficulty Adjustment (DDA) targets therapeutic zones (50–70% HRR). 
+## How it works
 
-Low cybersickness locomotion: rotate the world beneath the user; fixed horizon; capped rotation speed. 
+| Script | Role |
+| --- | --- |
+| [`BicycleWheelController`](Assets/Scripts/BicycleWheelController.cs) | Turns crank movement into smoothed RPM, then drives the wheel through accelerating, coasting and stopped states |
+| [`LevelManager`](Assets/Scripts/LevelManager.cs) | Runs the levels: target distance, time limit, display and result |
 
-Minimalist HUD: head-locked, legible RPM/timer/status banners to reduce cognitive load. 
+## Built with
 
-Research-ready logging: CSV at 1 Hz with time, RPM, HR, RR, levelId, success/fail. 
+Unity 2022.3.57f1 · C# · Universal Render Pipeline · OpenXR · Meta XR SDK 77 · XR Interaction Toolkit 3.1 · [Excite-O-Meter](https://github.com/luiseduve/exciteometer)
 
-Pilot-tested: SUS 83.3 (excellent), SSQ +4.6 (minimal change), IMI enjoyment 4.2/5, HR↔RPM R² = 0.947, Easy/Medium 100% completion. 
+## Run it
 
+1. Clone the repository. It is large because it includes the 3D assets.
+2. Open it in Unity 2022.3.57f1 with Android build support.
+3. Open `Assets/Scenes/VR Rehabilitation.unity`.
+4. Switch the platform to Android, connect a Quest 3 in developer mode, then choose **Build and Run**.
 
-# System architecture
+A Polar H10 is needed only for heart-rate data.
 
-Hardware
+## Credits
 
-Meta Quest 3 (90 Hz, seated use, hand-tracking). 
-Polar H10 chest strap (ECG-accurate HR & RR). 
+Third-party packages and 3D assets belong to their authors and keep their own licences.
 
-Software
-
-Unity 2022.3.57f1 LTS + URP, OpenXR, Meta XR SDK, XR Interaction Toolkit. 
-Excite-O-Meter (Unity plugin) for real-time physiology + CSV logging @ 1 Hz. 
-
-
-/Assets
-  /App          # Scenes, prefabs (planet, HUD, crank), scripts
-  /Plugins      # Excite-O-Meter + XR packages
-  /Materials    # URP materials
-  /UI           # HUD prefabs
-/ProjectSettings
-/Packages
-
-
-# Requirements
-
-Unity: 2022.3.57f1 LTS (URP template recommended). 
-Quest 3 headset (Developer Mode enabled).
-Polar H10 (fresh battery; moisten electrodes). 
-
-
-
-# Quick start
-
-Clone this repo and open in Unity 2022.3.57f1 LTS. 
-Install XR stack: OpenXR, Meta XR SDK, XR Interaction Toolkit (via Package Manager). 
-Graphics: Use URP, target 90 Hz on Quest for low latency. 
-Import physiology: Add Excite-O-Meter plugin. In its settings, enable Polar H10 and CSV logging at 1 Hz. 
-Scenes: Open the main scene (planet world, HUD, crank).
-Run in Editor (optional) with simulated input to verify HUD & timers.
-Pair Polar H10 (wear it firmly; ensure it’s broadcasting). The plugin connects at runtime and begins streaming HR/RR. 
-
-
-# Build & deploy (Quest 3)
-
-Android Build Settings → Target ARM64, OpenXR backend, URP.
-XR: Enable hand-tracking; set app to seated experience if available. 
-Build & Run to headset via USB (adb).
-On the headset, start the app, ensure Polar H10 is on and HUD shows live HR/RPM. 
-
-
-
-# How it works in VR
-
-Mechanic: Use hand-tracking to “pedal” a virtual hand-crank; this rotates a planet-like landscape beneath you (the camera stays in place). 
-HUD (head-locked): RPM, timer, and level status banner. 
-Levels: Easy, Medium, Hard. Each targets a specific world-rotation within a time limit; success/fail is clearly displayed. 
-Comfort: Fixed horizon, capped rotation speeds, and visual stability help reduce cybersickness. 
-
-
-
-# Physiology & data logging
-
-Input: Polar H10 → HR (bpm) + RR (ms) via Excite-O-Meter. 
-Adaptive difficulty: Optional DDA nudges targets to keep effort in 50–70% HRR. 
-Logging: CSV @ 1 Hz with columns:
-time_s, rpm, hr_bpm, rr_ms, level_id, level_status (success|fail). 
-Tip: Use the plugin’s settings to choose the log folder. After sessions, analyze HR↔RPM coupling, completion rates, and timing. (The pilot observed R² = 0.947 between mean HR and mean RPM). 
-
-
-# Research mode (surveys & protocol)
-
-For user studies, the project has been run in a within-subjects, single-session design across the three levels, with Latin-square order counterbalancing. 
-
-Pre / In-session / Post
-
-Pre: Demographics; SSQ-Pre; 60-s resting HR/RR baseline with H10. 
-
-During: Continuous HR/RR & RPM logging @ 1 Hz; Borg RPE after each level. 
-
-Post: SSQ-Post, SUS, PQ/IPQ (presence), NASA-TLX (short), IMI (engagement). 
-
-Primary outcomes: Completion rate/time (feasibility), SUS (usability), SSQ change (comfort). Secondary: Presence, NASA-TLX, IMI, Borg RPE, HR/RR dynamics. 
-
-
-
-# Pilot results (summary)
-
-Feasibility: 100% completion in Easy & Medium; 46.7% in Hard (n = 15). 
-Usability: SUS 83.3 (excellent). 
-Comfort: SSQ +4.6 pre→post (minimal change; below clinical concern). 
-Engagement: IMI enjoyment 4.2/5; 87% preferred VR over traditional cycling; presence high. 
-Physiology: HR rose systematically with RPM; R² = 0.947 for mean HR↔RPM; workloads increased moderately across levels while remaining manageable. 
-
-These findings support a low-cost, home-feasible VR rehab approach with adaptive, physiology-driven intensity control. 
-
-
-# Safety, ethics & data handling
-
-Use seated with Quest guardian; stop immediately if nausea/dizziness; record any adverse events. 
-Screen for contraindications (e.g., epilepsy, severe motion sickness, major cardiac issues, pregnancy). 
-Privacy: Pseudonymize logs; store encrypted; maintain a separate key file; allow withdrawal until analysis lock. 
-Data quality: Detect strap artefacts; winsorize extreme spikes; exclude levels with >30% physiological dropout. 
-
-
-
-# Troubleshooting
-
-No HR showing
-Confirm Polar H10 is worn correctly (moisten electrodes, snug fit).
-Wait a few seconds after scene load for the plugin to bind to the sensor. 
-
-CSV empty or incomplete
-Check Excite-O-Meter CSV logging toggle & path; verify the session actually started (timer counting). 
-Low FPS / discomfort
-Ensure Quest is set to 90 Hz; keep rotation speed capped; maintain fixed horizon. 
-RPM feels laggy
-Hand-tracking input smoothing can be tuned; ensure stable lighting for hand-tracking. 
-
-
-
-# Roadmap
-
-Refined DDA for Hard mode (handle inter-individual variability more gracefully). 
-Hybrid ergometer support (optional real hardware crank). 
-Longitudinal trials and telerehab extensions (remote monitoring, adherence metrics). 
-
-
-# Citing this work
-
-If you use this project in academic work, please cite the dissertation/report that this README summarizes and reference this repository. (Key background, methods, and results are summarized above; see Appendix in the original document for questionnaires.) 
-
-
-# License
-
-Choose a license (e.g., MIT) and add it to /LICENSE. If you plan clinical/medical use, ensure appropriate regulatory and ethical approvals.
-
-# Maintainer
-
-Prasanna — issues and PRs welcome!
+**Prasanna Kumar** · [Portfolio](https://sana9080.github.io/Sana.github.io/) · [LinkedIn](https://www.linkedin.com/in/prasanna-kumar-68a670348/)
